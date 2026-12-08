@@ -1,0 +1,5 @@
+# Load order with two problems
+Ludeon.RimWorld
+fixture.ruinsaddon
+fixture.realruins
+fixture.unknown

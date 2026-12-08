@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BuildingBase">
+    <defName>FixtureWall</defName>
+    <label>wall</label>
+  </ThingDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>FixtureLamp</defName>
+    <label>lamp</label>
+  </ThingDef>
+  <ThingDef Abstract="True" Name="FixtureBase">
+    <defName>FixtureBase</defName>
+  </ThingDef>
+</Defs>

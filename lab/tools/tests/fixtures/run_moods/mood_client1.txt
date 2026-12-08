@@ -1,0 +1,10 @@
+s0 6 589 0.62000 0.50000 -2077250454
+L s0 6 589 SExpectations:5=30.00,
+s0 86 658 0.73000 0.50720 1661158639
+L s0 86 658 MCrashedTogether:0=0.00,MCrashedTogether:0=0.00,MNewColonyOptimism:0=10.00,SExpectations:4=24.00,SOpinionOfMyLover:0=6.00,SWearingDesiredApparel_Soft:0=1.00,SIdeoRoleEmpty:-1=NaN,
+s1 6 589 0.62000 0.50000 -2077250454
+L s1 6 589 SExpectations:5=30.00,
+s1 86 658 0.71000 0.50720 905120377
+L s1 86 658 MCrashedTogether:0=0.00,MNewColonyOptimism:0=10.00,SExpectations:4=24.00,SOpinionOfMyLover:0=6.00,SWearingDesiredApparel_Soft:0=1.00,SIdeoRoleEmpty:-1=NaN,
+s1 156 589 0.62000 0.50000 -2077250454
+s1 236 658 0.73

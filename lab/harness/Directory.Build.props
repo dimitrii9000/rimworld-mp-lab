@@ -1,0 +1,72 @@
+<Project>
+  <!--
+    Reference paths and shared references for both harness projects (LabHarness, LabHarnessLL).
+    MSBuild imports this file automatically for every project below this folder.
+
+    Set the paths in one of these ways. The build uses the first one that it finds:
+      1. On the command line:
+           dotnet build -c Release -p:RimWorldManaged="D:\RimWorldLab\game\RimWorldWin64_Data\Managed" -p:WorkshopDir="D:\Steam\steamapps\workshop\content\294100"
+      2. In local.props next to this file. Git ignores that file. Copy the PropertyGroup below into it.
+      3. As environment variables: MPLAB_ROOT (lab root, holds game\), MPLAB_GAME (game folder), MPLAB_WORKSHOP
+         (Steam Workshop content folder for RimWorld, ...\workshop\content\294100).
+
+    Properties:
+      RimWorldManaged  folder with Assembly-CSharp.dll and the UnityEngine DLLs (<game>\RimWorldWin64_Data\Managed)
+      WorkshopDir      Steam Workshop content folder of RimWorld (app id 294100). Only the defaults below use it
+      HarmonyDir       folder with 0Harmony.dll (Harmony mod, Workshop 2009463077)
+      MultiplayerDir   the 1.6 folder of the Multiplayer mod (Workshop 2606448745). It holds Assemblies\0MultiplayerAPI.dll
+                       and AssembliesCustom\Multiplayer.dll + MultiplayerCommon.dll
+      VehiclesDir      optional: Vehicle Framework 1.6\Assemblies (Workshop 3014915404). Without it, the kit and the
+                       caravan scenario skip vehicles
+      LifeLessonsDir   Life Lessons 1.6\Assemblies (Workshop 2920678419). Only LabHarnessLL needs it
+      HarnessModDir    the harness mod folder. The build writes <HarnessModDir>\1.6\Assemblies\MpLabHarness.dll and
+                       <HarnessModDir>\1.6\LL\Assemblies\MpLabHarness.LL.dll. Default: mod\MpLabHarness in this folder
+  -->
+  <Import Project="$(MSBuildThisFileDirectory)local.props" Condition="Exists('$(MSBuildThisFileDirectory)local.props')" />
+
+  <PropertyGroup>
+    <RimWorldManaged Condition="'$(RimWorldManaged)' == '' and '$(MPLAB_GAME)' != ''">$(MPLAB_GAME)\RimWorldWin64_Data\Managed</RimWorldManaged>
+    <RimWorldManaged Condition="'$(RimWorldManaged)' == '' and '$(MPLAB_ROOT)' != ''">$(MPLAB_ROOT)\game\RimWorldWin64_Data\Managed</RimWorldManaged>
+    <WorkshopDir Condition="'$(WorkshopDir)' == ''">$(MPLAB_WORKSHOP)</WorkshopDir>
+    <HarmonyDir Condition="'$(HarmonyDir)' == ''">$(WorkshopDir)\2009463077\1.6\Assemblies</HarmonyDir>
+    <MultiplayerDir Condition="'$(MultiplayerDir)' == ''">$(WorkshopDir)\2606448745\1.6</MultiplayerDir>
+    <VehiclesDir Condition="'$(VehiclesDir)' == ''">$(WorkshopDir)\3014915404\1.6\Assemblies</VehiclesDir>
+    <LifeLessonsDir Condition="'$(LifeLessonsDir)' == ''">$(WorkshopDir)\2920678419\1.6\Assemblies</LifeLessonsDir>
+    <HarnessModDir Condition="'$(HarnessModDir)' == ''">$(MSBuildThisFileDirectory)mod\MpLabHarness</HarnessModDir>
+    <HasVehicles Condition="Exists('$(VehiclesDir)\Vehicles.dll') and Exists('$(VehiclesDir)\SmashTools.dll')">true</HasVehicles>
+    <!-- Optional: MpLabObjRoot moves obj\ folders out of the source tree (one subfolder per project). -->
+    <BaseIntermediateOutputPath Condition="'$(MpLabObjRoot)' != ''">$(MpLabObjRoot)\$(MSBuildProjectName)\obj\</BaseIntermediateOutputPath>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
+  <!-- References of both projects. Private=false: the game and the mods provide these DLLs. -->
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp"><HintPath>$(RimWorldManaged)\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>$(RimWorldManaged)\UnityEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(RimWorldManaged)\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.IMGUIModule"><HintPath>$(RimWorldManaged)\UnityEngine.IMGUIModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="netstandard"><HintPath>$(RimWorldManaged)\netstandard.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(HarmonyDir)\0Harmony.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Multiplayer"><HintPath>$(MultiplayerDir)\AssembliesCustom\Multiplayer.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="MultiplayerCommon"><HintPath>$(MultiplayerDir)\AssembliesCustom\MultiplayerCommon.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0MultiplayerAPI"><HintPath>$(MultiplayerDir)\Assemblies\0MultiplayerAPI.dll</HintPath><Private>false</Private></Reference>
+    <PackageReference Include="Krafs.Publicizer" Version="2.3.2" PrivateAssets="all" />
+    <Publicize Include="Multiplayer" />
+    <Publicize Include="MultiplayerCommon" />
+  </ItemGroup>
+
+  <!-- Fail early with a clear message instead of hundreds of "type not found" errors. -->
+  <Target Name="MpLabCheckPaths" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(RimWorldManaged)\Assembly-CSharp.dll')" Text="Assembly-CSharp.dll not found. Set RimWorldManaged (now '$(RimWorldManaged)'). See lab/harness/Directory.Build.props." />
+    <Error Condition="!Exists('$(HarmonyDir)\0Harmony.dll')" Text="0Harmony.dll not found. Set HarmonyDir or WorkshopDir (HarmonyDir now '$(HarmonyDir)')." />
+    <Error Condition="!Exists('$(MultiplayerDir)\AssembliesCustom\Multiplayer.dll')" Text="Multiplayer.dll not found. Set MultiplayerDir or WorkshopDir (MultiplayerDir now '$(MultiplayerDir)')." />
+  </Target>
+</Project>

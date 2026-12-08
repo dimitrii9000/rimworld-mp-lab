@@ -1,0 +1,26 @@
+# Minimal lab profile: the smallest mod list that runs the lab.
+# Format: one packageId per line, in load order. Text after # is a comment.
+# Matching ignores case. Every packageId except Core and the DLC (lab/official_package_ids.txt) must exist in a mod
+# root (Workshop folder, labmods, buildmods), else the run lists it in missing.txt.
+# One profile serves the real game and the lab. The runners add the lab harness (mplab.harness) at the end themselves.
+# Copy this file, then add your pack's mods after Multiplayer.
+
+# Prepatcher: Multiplayer depends on it (Workshop 2934420800).
+zetrith.prepatcher
+# Harmony: patching library (Workshop 2009463077).
+brrainz.harmony
+
+# Core and DLC. Delete the DLC lines you do not own. Every peer must have the same DLC.
+ludeon.rimworld
+ludeon.rimworld.royalty
+ludeon.rimworld.ideology
+ludeon.rimworld.biotech
+ludeon.rimworld.anomaly
+ludeon.rimworld.odyssey
+
+# Multiplayer (Workshop 2606448745). In the lab, use a local copy patched with MpWmiPatch (see docs/lab-reference.md).
+rwmt.multiplayer
+# Optional: Multiplayer Compatibility (Workshop 1629973374) when your pack has mods it patches.
+# rwmt.multiplayercompatibility
+
+# Your pack's mods go here.

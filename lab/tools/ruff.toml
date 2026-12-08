@@ -1,0 +1,14 @@
+# Ruff settings for the lab tools and their tests.
+# The commands are in docs/lab-reference.md (Developing the lab). Ruff finds this file from the path it checks, so the root needs no config.
+line-length = 120
+target-version = "py310"
+# Paths are relative to this file. The fixtures are test data, not source.
+extend-exclude = ["tests/fixtures"]
+# The tests import the tools as top-level modules (tests/support.py puts lab/tools on sys.path).
+src = [".", "tests"]
+
+[lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+
+[format]
+quote-style = "double"

@@ -1,0 +1,8 @@
+# Personal lab configuration (copy of config.example.ps1)
+config.ps1
+# Personal MSBuild paths (see harness/Directory.Build.props)
+harness/local.props
+bin/
+obj/
+harness/mod/MpLabHarness/1.6/
+__pycache__/

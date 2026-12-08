@@ -1,0 +1,18 @@
+﻿M0 Settlement
+T658 Human p=131,110 n=1 hp=-1 job=GotoWander a=(131, 0, 114) b=null toil=0 left=-148 inv=0 carry=-1 md=0.69440 mem=3/10.000 mb=0,0,0,
+T-5 Mote_Speech p=131,111 n=1 hp=0
+T1762 Luciferium p=198,210 n=10 hp=50 f=1 st=0
+T1837 Door p=137,49 n=1 hp=148 f=0 o=0
+T2240 LabradorRetriever p=125,107 n=1 hp=-1 job=Wait_MaintainPosture a=null b=null toil=0 left=-1 inv=0 carry=-1
+T2489 Plant_Grass p=162,134 n=1 hp=65
+P0 c=3101+, b=3102:600,
+A0 Home n=0 h=0
+A1 Build roof n=0 h=0
+LBC n=0 orderHash=17
+V VehicleRegions next=57 dirty=0 grid=1 regions=40 invalidCells=0 rooms=12 rh=-55 ph=8812 gh=1234 ids=1,2,3
+M1 Site
+T2689 Plant_Grass p=117,53 n=1 hp=65
+P0 c=3201+, b=
+A0 Home n=0 h=0
+LBC n=0 orderHash=17
+V VehicleRegions next=9 dirty=0 grid=1 regions=4 invalidCells=0 rooms=1 rh=3 ph=40 gh=77 ids=1,2

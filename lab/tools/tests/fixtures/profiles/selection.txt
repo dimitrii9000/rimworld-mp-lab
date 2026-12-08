@@ -1,0 +1,7 @@
+# Fixture selection: Workshop ids and packageIds
+1000000001   # Harmony
+1000000003   # Ruins Addon; Real Ruins comes as its dependency
+
+Fixture.Pack.DE
+fixture.patches
+missing.mod  # not downloaded

@@ -1,0 +1,8 @@
+# packageIds of the official content of RimWorld: Core first, then the DLC in release order.
+# One packageId per line. Text after "#" is a comment.
+ludeon.rimworld
+ludeon.rimworld.royalty
+ludeon.rimworld.ideology
+ludeon.rimworld.biotech
+ludeon.rimworld.anomaly
+ludeon.rimworld.odyssey

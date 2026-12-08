@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Example scenario assembly for one optional mod (Life Lessons). It is a separate DLL because its types reference
+    LifeLessons types. In the main harness DLL, these types break Prepatcher's GetTypes() in profiles without Life Lessons.
+    The mod skeleton loads it only when Life Lessons is active (LoadFolders.xml, IfModActive).
+    Building this project also builds ..\LabHarness. The reference paths come from ..\Directory.Build.props.
+  -->
+  <PropertyGroup>
+    <AssemblyName>MpLabHarness.LL</AssemblyName>
+    <RootNamespace>MpLab</RootNamespace>
+    <OutputPath>$(HarnessModDir)\1.6\LL\Assemblies\</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="LifeLessons"><HintPath>$(LifeLessonsDir)\LifeLessons.dll</HintPath><Private>false</Private></Reference>
+    <!-- Private=false: a second copy of MpLabHarness.dll in LL\Assemblies would load twice. -->
+    <ProjectReference Include="..\LabHarness\LabHarness.csproj"><Private>false</Private></ProjectReference>
+    <Publicize Include="LifeLessons" />
+  </ItemGroup>
+  <Target Name="MpLabCheckLifeLessons" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(LifeLessonsDir)\LifeLessons.dll')" Text="LifeLessons.dll not found. Set LifeLessonsDir or WorkshopDir (LifeLessonsDir now '$(LifeLessonsDir)'). Skip this project if you do not test Life Lessons." />
+  </Target>
+</Project>

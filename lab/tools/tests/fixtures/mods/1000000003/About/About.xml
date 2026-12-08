@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <packageId>fixture.ruinsaddon</packageId>
+  <name>Ruins Addon</name>
+  <author>Fixture Author</author>
+  <supportedVersions>
+    <li>1.5</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>Fixture.RealRuins</packageId>
+      <displayName>Real Ruins</displayName>
+    </li>
+  </modDependencies>
+  <modDependenciesByVersion>
+    <v1.5>
+      <li>
+        <packageId>fixture.oldlibrary</packageId>
+      </li>
+    </v1.5>
+    <v1.6>
+      <li>
+        <packageId>Ludeon.RimWorld.Biotech</packageId>
+        <displayName>Biotech</displayName>
+      </li>
+    </v1.6>
+  </modDependenciesByVersion>
+  <loadBeforeByVersion>
+    <v1.6>
+      <li>fixture.patches</li>
+    </v1.6>
+  </loadBeforeByVersion>
+</ModMetaData>

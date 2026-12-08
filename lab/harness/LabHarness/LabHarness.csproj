@@ -1,0 +1,18 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The reference paths and the shared references come from ..\Directory.Build.props. -->
+  <PropertyGroup>
+    <AssemblyName>MpLabHarness</AssemblyName>
+    <RootNamespace>MpLab</RootNamespace>
+    <OutputPath>$(HarnessModDir)\1.6\Assemblies\</OutputPath>
+  </PropertyGroup>
+  <!-- Vehicle Framework is optional. Without it, LabVehicles.Stub.cs replaces LabVehicles.cs. -->
+  <ItemGroup Condition="'$(HasVehicles)' == 'true'">
+    <Reference Include="Vehicles"><HintPath>$(VehiclesDir)\Vehicles.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="SmashTools"><HintPath>$(VehiclesDir)\SmashTools.dll</HintPath><Private>false</Private></Reference>
+    <Publicize Include="Vehicles" />
+    <Compile Remove="LabVehicles.Stub.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(HasVehicles)' != 'true'">
+    <Compile Remove="LabVehicles.cs" />
+  </ItemGroup>
+</Project>

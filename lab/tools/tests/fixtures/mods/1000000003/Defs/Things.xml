@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BuildingBase">
+    <defName>FixtureRuinWall</defName>
+    <label>ruin wall</label>
+  </ThingDef>
+  <ThingDef ParentName="BuildingBase" MayRequire="Ludeon.RimWorld.Royalty, Ludeon.RimWorld.Ideology">
+    <defName>FixtureRuinThrone</defName>
+    <label>ruin throne</label>
+  </ThingDef>
+</Defs>
